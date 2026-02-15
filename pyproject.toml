@@ -1,0 +1,37 @@
+[project]
+name = "google-sheets-mcp"
+version = "0.1.0"
+description = "MCP server for Google Sheets operations"
+readme = "README.md"
+authors = [
+    { name = "takehirokawaguchi", email = "ta12113@icloud.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "google-api-python-client>=2.190.0",
+    "google-auth-httplib2>=0.3.0",
+    "google-auth-oauthlib>=1.2.4",
+    "mcp>=1.26.0",
+    "python-dotenv>=1.2.1",
+]
+
+[project.scripts]
+google-sheets-mcp = "google_sheets_mcp.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/google_sheets_mcp"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "pytest-asyncio>=1.3.0",
+    "pytest-mock>=3.15.1",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
