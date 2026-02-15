@@ -59,12 +59,6 @@ pip install -e .
 
 Create a `.env` file in the project root:
 
-```bash
-cp .env.example .env
-```
-
-Edit `.env`:
-
 ```env
 # Path to your OAuth2 client secret JSON (required)
 GOOGLE_OAUTH_CLIENT_SECRET_FILE=/path/to/google-sheets-mcp/credentials/client_secret.json
@@ -209,7 +203,6 @@ google-sheets-mcp/
 │   ├── test_sheets_client.py
 │   └── test_server.py
 ├── credentials/              # Place client_secret.json here (git-ignored)
-├── .env.example
 └── pyproject.toml
 ```
 
